@@ -6,6 +6,9 @@ const helmet = require("helmet");
 
 const authRoutes = require("./routes/authRoutes");
 const adminUserRoutes = require("./routes/adminUserRoutes");
+const eventRoutes = require("./routes/eventRoutes");
+const commentRoutes = require("./routes/commentRoutes");
+const organizerRoutes = require("./routes/organizerRoutes");
 const errorMiddleware = require("./middlewares/errorMiddleware");
 const swaggerSpec = require("./config/scalar");
 const { apiReference } = require("@scalar/express-api-reference");
@@ -73,6 +76,13 @@ app.get("/", (req, res) => {
 // ======================================
 app.use("/api/auth", authRoutes);
 app.use("/api/admin", adminUserRoutes);
+
+// ======================================
+// EVENTOS, COMENTARIOS Y ORGANIZADOR
+// ======================================
+app.use("/api/events", eventRoutes);
+app.use("/api/comments", commentRoutes);
+app.use("/api/organizer", organizerRoutes);
 
 // ======================================
 // DOCUMENTACIÓN SCALAR
