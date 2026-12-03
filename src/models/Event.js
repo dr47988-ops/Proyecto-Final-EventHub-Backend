@@ -31,7 +31,7 @@ const eventSchema = new mongoose.Schema(
 
     category: {
       type: String,
-      enum: CATEGORIES,
+      match: /^[a-z][a-z0-9-]{1,39}$/,
       required: [true, "La categoría es obligatoria"]
     },
 
@@ -78,6 +78,9 @@ const eventSchema = new mongoose.Schema(
       required: [true, "La capacidad es obligatoria"],
       min: 1
     },
+
+    reservedSeats: { type: Number, default: 0 },
+    ticketChecks: { type: Number, default: 0, select: false },
 
     status: {
       type: String,

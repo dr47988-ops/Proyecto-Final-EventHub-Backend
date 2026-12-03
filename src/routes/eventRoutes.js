@@ -45,7 +45,7 @@ const router = express.Router();
  *         name: category
  *         schema:
  *           type: string
- *           enum: [music, sports, technology, art, food, business, education, other]
+ *         description: Código de categoría disponible en GET /api/categories
  *       - in: query
  *         name: city
  *         schema: { type: string }

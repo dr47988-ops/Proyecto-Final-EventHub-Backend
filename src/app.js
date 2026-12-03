@@ -9,6 +9,8 @@ const adminUserRoutes = require("./routes/adminUserRoutes");
 const eventRoutes = require("./routes/eventRoutes");
 const commentRoutes = require("./routes/commentRoutes");
 const organizerRoutes = require("./routes/organizerRoutes");
+const reservationRoutes = require("./routes/reservationRoutes");
+const categoryRoutes = require("./routes/categoryRoutes");
 const errorMiddleware = require("./middlewares/errorMiddleware");
 const swaggerSpec = require("./config/scalar");
 const { apiReference } = require("@scalar/express-api-reference");
@@ -83,6 +85,8 @@ app.use("/api/admin", adminUserRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/comments", commentRoutes);
 app.use("/api/organizer", organizerRoutes);
+app.use("/api/reservations", reservationRoutes);
+app.use("/api/categories", categoryRoutes);
 
 // ======================================
 // DOCUMENTACIÓN SCALAR

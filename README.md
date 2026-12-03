@@ -1,4 +1,4 @@
-﻿# EventHub - Backend
+# EventHub - Backend
 
 Backend del proyecto final EventHub.
 
@@ -66,11 +66,25 @@ El servidor utiliza por defecto:
 
 http://localhost:3000
 
+## Reservas y entradas
+
+Las operaciones de reserva, cancelación y verificación usan transacciones. Configura
+`MONGODB_URI` con MongoDB Atlas o un replica set local (por ejemplo
+`mongodb://127.0.0.1:27017/eventhub?replicaSet=rs0`).
+
+Se emite un QR por cupo reservado y su titular es quien realiza la reserva.
+Un administrador o el organizador del evento puede verificar cada entrada una vez.
+Antes del inicio se puede cancelar una reserva si ninguna entrada se ha utilizado.
+Cancelar un evento invalida sus entradas y conserva el historial de reservas.
+
 ## Ejecutar pruebas
 
 npm test
 
-Resultado comprobado: 29 pruebas exitosas en 2 suites.
+Para ejecutar también las pruebas de concurrencia, cancelación, consumo de QR
+y permisos, configura `EVENTHUB_TEST_MONGO_URI` con un replica set de pruebas
+antes de ejecutar `npm run test:integration`. Estas pruebas crean y eliminan su propia base
+de datos temporal.
 
 ## Frontend
 

@@ -1,5 +1,14 @@
 const { body, query, validationResult } = require("express-validator");
 const Event = require("../models/Event");
+const Category = require("../models/Category");
+
+const validCategory = async (value) => {
+  if (Event.CATEGORIES.includes(value)) return;
+  if (typeof value !== "string" || !/^[a-z][a-z0-9-]{1,39}$/.test(value) ||
+      !await Category.exists({ _id: value })) {
+    throw new Error("Categoría inválida");
+  }
+};
 
 // Revisar los errores de validación
 const validateRequest = (req, res, next) => {
@@ -35,7 +44,7 @@ const eventFields = (required) => {
       .withMessage("La descripción debe tener entre 1 y 2000 caracteres"),
 
     field("category")
-      .isIn(Event.CATEGORIES)
+      .custom(validCategory)
       .withMessage("Categoría inválida"),
 
     field("date")
@@ -89,7 +98,7 @@ const validateUpdateEvent = [...eventFields(false), validateRequest];
 const validateEventFilters = [
   query("page").optional().isInt({ min: 1 }).withMessage("Página inválida"),
   query("limit").optional().isInt({ min: 1, max: 50 }).withMessage("Límite inválido"),
-  query("category").optional().isIn(Event.CATEGORIES).withMessage("Categoría inválida"),
+  query("category").optional().custom(validCategory).withMessage("Categoría inválida"),
   query("minPrice").optional().isFloat({ min: 0 }).withMessage("Precio mínimo inválido"),
   query("maxPrice").optional().isFloat({ min: 0 }).withMessage("Precio máximo inválido"),
   query("dateFrom").optional().isISO8601().withMessage("Fecha inicial inválida"),

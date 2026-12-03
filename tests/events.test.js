@@ -1,5 +1,7 @@
 const request = require("supertest");
 
+jest.mock("../src/models/Category", () => ({ exists: jest.fn().mockResolvedValue(null) }));
+
 jest.mock("@scalar/express-api-reference", () => ({
   apiReference: () => (req, res, next) => next()
 }));

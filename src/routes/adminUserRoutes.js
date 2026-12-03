@@ -127,4 +127,93 @@ router.patch("/users/:id/role", updateUserRole);
  */
 router.patch("/users/:id/status", updateUserStatus);
 
+const overview = require("../controllers/adminOverviewController");
+router.get("/stats", overview.stats);
+router.get("/events", overview.events);
+router.get("/reservations", overview.reservations);
+router.get("/comments", overview.comments);
+
+/**
+ * @swagger
+ * /api/admin/stats:
+ *   get:
+ *     summary: Consultar estadísticas globales
+ *     tags: [Administración]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Operación exitosa
+ *       401:
+ *         description: Autenticación requerida
+ *       403:
+ *         description: Permisos insuficientes
+ */
+
+/**
+ * @swagger
+ * /api/admin/events:
+ *   get:
+ *     summary: Listar eventos para administración
+ *     tags: [Administración]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: page
+ *         required: false
+ *         schema: { type: integer, minimum: 1 }
+ *     responses:
+ *       200:
+ *         description: Operación exitosa
+ *       401:
+ *         description: Autenticación requerida
+ *       403:
+ *         description: Permisos insuficientes
+ */
+
+/**
+ * @swagger
+ * /api/admin/reservations:
+ *   get:
+ *     summary: Listar reservas para administración
+ *     tags: [Administración]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: page
+ *         required: false
+ *         schema: { type: integer, minimum: 1 }
+ *     responses:
+ *       200:
+ *         description: Operación exitosa
+ *       401:
+ *         description: Autenticación requerida
+ *       403:
+ *         description: Permisos insuficientes
+ */
+
+/**
+ * @swagger
+ * /api/admin/comments:
+ *   get:
+ *     summary: Listar comentarios para moderación
+ *     tags: [Administración]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: page
+ *         required: false
+ *         schema: { type: integer, minimum: 1 }
+ *     responses:
+ *       200:
+ *         description: Operación exitosa
+ *       401:
+ *         description: Autenticación requerida
+ *       403:
+ *         description: Permisos insuficientes
+ */
+
 module.exports = router;

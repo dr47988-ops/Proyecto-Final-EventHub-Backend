@@ -204,7 +204,21 @@ const updateEvent = async (req, res, next) => {
       });
     }
 
-    await event.save();
+    if (event.capacity < (event.reservedSeats ?? 0)) {
+      return res.status(409).json({ message: "La capacidad no puede ser menor a los cupos reservados" });
+    }
+
+    // Mongoose incluye esta condición en la escritura, aunque lleguen reservas después de la lectura.
+    event.$where = {
+      status: { $ne: "cancelled" },
+      $expr: { $lte: [{ $ifNull: ["$reservedSeats", 0] }, Number(event.capacity)] }
+    };
+    try {
+      await event.save();
+    } catch (error) {
+      if (error.name !== "DocumentNotFoundError") throw error;
+      return res.status(409).json({ message: "El estado o los cupos cambiaron. Recarga el evento." });
+    }
 
     return res.status(200).json({
       message: "Evento actualizado correctamente",
