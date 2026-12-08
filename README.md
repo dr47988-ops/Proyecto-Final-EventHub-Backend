@@ -99,6 +99,18 @@ firmada que vence en 5 minutos. Ver `lambda/report-generator/README.md`.
 npm run test:lambda
 ```
 
+## Tarea diaria con EventBridge Scheduler
+
+La programación `eventhub-daily-job` invoca la misma Lambda con `{"job":"daily"}` todos
+los días a las 23:00 (hora de Costa Rica). La tarea genera un reporte PDF para cada
+organizador con eventos activos, lo registra con origen "Automático" y le avisa por
+correo. También envía un recordatorio a cada reserva confirmada de un evento que ocurre
+en las próximas 24 horas, una sola vez gracias al campo `reminderSentAt`.
+
+La arquitectura, los flujos, los permisos IAM y las variables de AWS están en
+[`docs/aws.md`](docs/aws.md). La lista de evidencias para la entrega está en
+[`docs/evidencias.md`](docs/evidencias.md).
+
 ## Reservas y entradas
 
 Las operaciones de reserva, cancelación y verificación usan transacciones. Configura
