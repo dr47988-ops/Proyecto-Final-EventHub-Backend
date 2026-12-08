@@ -1,0 +1,192 @@
+$ npm run test:lambda
+
+> backend@1.0.0 test:lambda
+> npm --prefix lambda/report-generator test
+
+
+> eventhub-report-generator@1.0.0 test
+> node --test test/*.test.mjs
+
+TAP version 13
+# Tarea diaria iniciada 2026-12-08T05:00:00.000Z
+# Tarea diaria terminada {"job":"daily","startedAt":"2026-12-08T05:00:00.000Z","reports":{"organizers":1,"created":1,"skipped":0,"emailed":1,"failed":0},"reminders":{"events":1,"sent":1,"failed":0}}
+# Tarea diaria iniciada 2026-12-08T05:00:00.000Z
+# Tarea diaria terminada {"job":"daily","startedAt":"2026-12-08T05:00:00.000Z","reports":{"organizers":1,"created":1,"skipped":0,"emailed":1,"failed":0},"reminders":{"events":1,"sent":1,"failed":0}}
+# Tarea diaria iniciada 2026-12-08T05:00:00.000Z
+# Tarea diaria terminada {"job":"daily","startedAt":"2026-12-08T05:00:00.000Z","reports":{"organizers":1,"created":1,"skipped":0,"emailed":1,"failed":0},"reminders":{"events":1,"sent":1,"failed":0}}
+# Tarea diaria iniciada 2026-12-08T05:00:00.000Z
+# Tarea diaria terminada {"job":"daily","startedAt":"2026-12-08T05:00:00.000Z","reports":{"organizers":1,"created":0,"skipped":1,"emailed":0,"failed":0},"reminders":{"events":1,"sent":0,"failed":0}}
+# Tarea diaria iniciada 2026-12-08T05:00:00.000Z
+# Tarea diaria terminada {"job":"daily","startedAt":"2026-12-08T05:00:00.000Z","reports":{"organizers":1,"created":1,"skipped":0,"emailed":0,"failed":1},"reminders":{"events":1,"sent":0,"failed":1}}
+# Subtest: Tarea diaria
+    # Subtest: genera el reporte del organizador, lo registra y le avisa por correo
+    ok 1 - genera el reporte del organizador, lo registra y le avisa por correo
+      ---
+      duration_ms: 50.1217
+      type: 'test'
+      ...
+    # Subtest: envía recordatorios solo de reservas confirmadas de eventos en las próximas 24 horas
+    ok 2 - envía recordatorios solo de reservas confirmadas de eventos en las próximas 24 horas
+      ---
+      duration_ms: 7.4364
+      type: 'test'
+      ...
+    # Subtest: si se ejecuta dos veces no repite reportes ni recordatorios
+    ok 3 - si se ejecuta dos veces no repite reportes ni recordatorios
+      ---
+      duration_ms: 5.704
+      type: 'test'
+      ...
+    # Subtest: si SES falla libera la marca del recordatorio para reintentar
+    ok 4 - si SES falla libera la marca del recordatorio para reintentar
+      ---
+      duration_ms: 6.2179
+      type: 'test'
+      ...
+    # Subtest: calcula el inicio del día en Costa Rica
+    ok 5 - calcula el inicio del día en Costa Rica
+      ---
+      duration_ms: 0.7645
+      type: 'test'
+      ...
+    1..5
+ok 1 - Tarea diaria
+  ---
+  duration_ms: 71.5692
+  type: 'suite'
+  ...
+# Reporte generado {"key":"reports/507f1f77bcf86cd799439011/20261207T123456-afb58c.pdf","size":2374}
+# Subtest: summarize
+    # Subtest: calcula filas y totales
+    ok 1 - calcula filas y totales
+      ---
+      duration_ms: 1.4906
+      type: 'test'
+      ...
+    1..1
+ok 2 - summarize
+  ---
+  duration_ms: 2.3359
+  type: 'suite'
+  ...
+# Subtest: CSV
+    # Subtest: escapa comillas y comas, y evita la inyección de fórmulas
+    ok 1 - escapa comillas y comas, y evita la inyección de fórmulas
+      ---
+      duration_ms: 2.246
+      type: 'test'
+      ...
+    1..1
+ok 3 - CSV
+  ---
+  duration_ms: 2.4405
+  type: 'suite'
+  ...
+# Subtest: PDF
+    # Subtest: genera un PDF válido
+    ok 1 - genera un PDF válido
+      ---
+      duration_ms: 41.2675
+      type: 'test'
+      ...
+    # Subtest: genera un PDF aunque no haya eventos
+    ok 2 - genera un PDF aunque no haya eventos
+      ---
+      duration_ms: 7.8356
+      type: 'test'
+      ...
+    1..2
+ok 4 - PDF
+  ---
+  duration_ms: 49.4961
+  type: 'suite'
+  ...
+# Subtest: parseRequest
+    # Subtest: acepta una solicitud válida
+    ok 1 - acepta una solicitud válida
+      ---
+      duration_ms: 1.014
+      type: 'test'
+      ...
+    # Subtest: rechaza {}
+    ok 2 - rechaza {}
+      ---
+      duration_ms: 0.4768
+      type: 'test'
+      ...
+    # Subtest: rechaza {"organizerId":"x"}
+    ok 3 - rechaza {"organizerId":"x"}
+      ---
+      duration_ms: 0.2299
+      type: 'test'
+      ...
+    # Subtest: rechaza {"organizerId":"507f1f77bcf86cd799439011","format":"xlsx"}
+    ok 4 - rechaza {"organizerId":"507f1f77bcf86cd799439011","format":"xlsx"}
+      ---
+      duration_ms: 0.0797
+      type: 'test'
+      ...
+    # Subtest: rechaza {"organizerId":"507f1f77bcf86cd799439011","from":"no-fecha"}
+    ok 5 - rechaza {"organizerId":"507f1f77bcf86cd799439011","from":"no-fecha"}
+      ---
+      duration_ms: 0.1535
+      type: 'test'
+      ...
+    # Subtest: rechaza {"organizerId":"507f1f77bcf86cd799439011","from":"2027-02-01","to":"2027-01-01"}
+    ok 6 - rechaza {"organizerId":"507f1f77bcf86cd799439011","from":"2027-02-01","to":"2027-01-01"}
+      ---
+      duration_ms: 0.2327
+      type: 'test'
+      ...
+    # Subtest: rechaza {"organizerId":{"$ne":null}}
+    ok 7 - rechaza {"organizerId":{"$ne":null}}
+      ---
+      duration_ms: 0.0753
+      type: 'test'
+      ...
+    1..7
+ok 5 - parseRequest
+  ---
+  duration_ms: 2.6204
+  type: 'suite'
+  ...
+# Subtest: handleHttp
+    # Subtest: rechaza sin el secreto correcto
+    ok 1 - rechaza sin el secreto correcto
+      ---
+      duration_ms: 0.7121
+      type: 'test'
+      ...
+    # Subtest: responde 400 ante datos inválidos
+    ok 2 - responde 400 ante datos inválidos
+      ---
+      duration_ms: 0.2668
+      type: 'test'
+      ...
+    # Subtest: genera el reporte, lo sube a S3 y devuelve la clave
+    ok 3 - genera el reporte, lo sube a S3 y devuelve la clave
+      ---
+      duration_ms: 5.5754
+      type: 'test'
+      ...
+    # Subtest: si S3 falla responde 500 sin detalles internos
+    ok 4 - si S3 falla responde 500 sin detalles internos
+      ---
+      duration_ms: 0.7192
+      type: 'test'
+      ...
+    1..4
+ok 6 - handleHttp
+  ---
+  duration_ms: 7.4502
+  type: 'suite'
+  ...
+1..6
+# tests 20
+# suites 6
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 699.5707

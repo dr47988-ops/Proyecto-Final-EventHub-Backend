@@ -1,0 +1,11 @@
+$ curl -i https://eventhub-files-p4-2026.s3.us-east-1.amazonaws.com/events/images/507f1f77bcf86cd799439011/d34d8f9a-8c9f-4ee3-899c-e01a1cd6534c.png
+(acceso sin URL firmada)
+
+HTTP/1.1 403 Forbidden
+Date: Tue, 08 Dec 2026 05:10:54 GMT
+Content-Type: application/xml
+Server: AmazonS3
+Transfer-Encoding: chunked
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>AccessDenied</Code><Message>Access Denied</Message><RequestId>A0A3X6KRPCPW6FSP</RequestId><HostId>RvjzZtXKB9G3yP+4G7ohuEij4z/09UHXcnHOtX/2+xvcsd5/BRi0DIB8tKI3PZ9sl2+EZN778bdcNfAeLz041qKhqtUArA+X</HostId></Error>
