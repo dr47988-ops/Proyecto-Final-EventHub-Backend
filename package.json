@@ -12,6 +12,10 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1186.0",
+    "@aws-sdk/client-sesv2": "^3.1186.0",
+    "@aws-sdk/s3-presigned-post": "^3.1186.0",
+    "@aws-sdk/s3-request-presigner": "^3.1186.0",
     "@scalar/express-api-reference": "^0.10.37",
     "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
@@ -24,10 +28,10 @@
     "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.12.1",
-    "nodemailer": "^10.6.0",
     "swagger-jsdoc": "^6.3.0"
   },
   "devDependencies": {
+    "aws-sdk-client-mock": "^4.1.0",
     "jest": "^30.5.2",
     "supertest": "^7.3.2"
   }

@@ -2,6 +2,20 @@ const { randomUUID } = require("node:crypto");
 const mongoose = require("mongoose");
 const Event = require("../models/Event");
 const Reservation = require("../models/Reservation");
+const User = require("../models/User");
+const {
+  isEmailConfigured,
+  sendReservationConfirmedEmail,
+  sendReservationCancelledEmail
+} = require("../services/emailService");
+
+// Envía el correo sin retrasar la respuesta: si falla, la reserva no se ve afectada.
+const notify = (label, task) => {
+  if (!isEmailConfigured()) return;
+  Promise.resolve()
+    .then(task)
+    .catch((error) => console.error(`Error al enviar ${label}:`, error.message));
+};
 
 const book = async (req, res) => {
   const { eventId, quantity } = req.body ?? {};
@@ -38,6 +52,8 @@ const book = async (req, res) => {
   if (!reservation) {
     return res.status(409).json({ message: "El evento no admite la reserva o no tiene suficientes cupos" });
   }
+
+  notify("confirmación de reserva", () => sendReservationConfirmedEmail(req.user.email, reservation));
   return res.status(201).json({ reservation });
 };
 
@@ -62,20 +78,20 @@ const cancel = async (req, res) => {
     const filter = { _id: id };
     if (req.user.role !== "admin") filter.user = req.user.id;
     const reservation = await Reservation.findOne(filter).session(session);
-    if (!reservation) return 404;
-    if (reservation.status === "cancelled") return 200;
-    if (reservation.tickets.some((ticket) => ticket.usedAt)) return 409;
+    if (!reservation) return { status: 404 };
+    if (reservation.status === "cancelled") return { status: 200 };
+    if (reservation.tickets.some((ticket) => ticket.usedAt)) return { status: 409 };
 
     const event = await Event.updateOne({
       _id: reservation.event,
       $or: [{ status: "cancelled" }, { date: { $gt: new Date() } }]
     }, { $inc: { reservedSeats: -reservation.quantity } }, { session });
-    if (!event.matchedCount) return 409;
+    if (!event.matchedCount) return { status: 409 };
 
     reservation.status = "cancelled";
     reservation.cancelledAt = new Date();
     await reservation.save({ session });
-    return 200;
+    return { status: 200, cancelled: reservation };
   });
 
   const messages = {
@@ -83,7 +99,15 @@ const cancel = async (req, res) => {
     404: "Reserva no encontrada",
     409: "El evento ya empezó o una de las entradas ya fue utilizada"
   };
-  res.status(result).json({ message: messages[result] });
+  if (result.cancelled) {
+    const reservation = result.cancelled;
+    notify("cancelación de reserva", async () => {
+      // Si cancela un administrador, el correo va al dueño de la reserva.
+      const owner = await User.findById(reservation.user).select("email");
+      if (owner?.email) await sendReservationCancelledEmail(owner.email, reservation);
+    });
+  }
+  res.status(result.status).json({ message: messages[result.status] });
 };
 
 const verify = async (req, res) => {
