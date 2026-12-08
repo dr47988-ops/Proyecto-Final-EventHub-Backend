@@ -124,6 +124,7 @@ router.get("/mine", authMiddleware, authorizeRoles("organizer", "admin"), getMyE
  *               city: { type: string, example: San José }
  *               address: { type: string, example: Teatro Nacional }
  *               imageUrl: { type: string, example: "https://ejemplo.com/imagen.jpg" }
+ *               imageKey: { type: string, description: "Clave devuelta por POST /api/uploads/event-image. En las respuestas, imageUrl trae una URL firmada que vence en 1 hora." }
  *               price: { type: number, example: 15000 }
  *               capacity: { type: integer, example: 200 }
  *     responses:
@@ -197,6 +198,7 @@ router.get("/:id", optionalAuth, getEventById);
  *               city: { type: string }
  *               address: { type: string }
  *               imageUrl: { type: string }
+ *               imageKey: { type: string, description: "Clave devuelta por POST /api/uploads/event-image; vacía para quitar la imagen" }
  *               price: { type: number }
  *               capacity: { type: integer }
  *     responses:

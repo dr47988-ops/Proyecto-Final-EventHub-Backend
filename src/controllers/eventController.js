@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const Event = require("../models/Event");
+const { getReadUrl, isOwnEventImageKey } = require("../services/storageService");
 
 // Campos que el organizador puede enviar
 const EVENT_FIELDS = [
@@ -11,6 +12,7 @@ const EVENT_FIELDS = [
   "city",
   "address",
   "imageUrl",
+  "imageKey",
   "price",
   "capacity"
 ];
@@ -26,6 +28,37 @@ const SORT_OPTIONS = {
 // Solo el organizador del evento o un administrador pueden gestionarlo
 const canManage = (event, user) =>
   user.role === "admin" || String(event.organizer) === user.id;
+
+// Una imagen nueva debe ser una que subió el mismo usuario
+const validImageKey = (req, currentKey) => {
+  const key = req.body.imageKey;
+  return !key || key === currentKey || isOwnEventImageKey(key, req.user.id);
+};
+
+// Copia los campos permitidos del cuerpo al evento o a los datos nuevos
+const assignFields = (target, body) => {
+  EVENT_FIELDS.forEach((field) => {
+    if (body[field] !== undefined) target[field] = body[field];
+  });
+  // La imagen de S3 reemplaza a la URL externa; una clave vacía quita la imagen subida
+  if (body.imageKey) target.imageUrl = "";
+  if (body.imageKey === "" || body.imageKey === null) target.imageKey = undefined;
+};
+
+// Respuesta del evento: si la imagen está en S3, imageUrl es una URL firmada temporal
+const withImage = async (event) => {
+  const data = typeof event?.toJSON === "function" ? event.toJSON() : { ...event };
+  if (data.imageKey) {
+    try {
+      data.imageUrl = await getReadUrl(data.imageKey);
+    } catch (error) {
+      console.error("Error al firmar la imagen del evento:", error.message);
+    }
+  }
+  return data;
+};
+
+const withImages = (events) => Promise.all(events.map(withImage));
 
 // Escapar texto para usarlo en una expresión regular
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -52,11 +85,12 @@ const findEvent = async (id, res) => {
 // ======================================
 const createEvent = async (req, res, next) => {
   try {
-    const data = {};
+    if (!validImageKey(req)) {
+      return res.status(403).json({ message: "Solo puedes usar imágenes que subiste tú" });
+    }
 
-    EVENT_FIELDS.forEach((field) => {
-      if (req.body[field] !== undefined) data[field] = req.body[field];
-    });
+    const data = {};
+    assignFields(data, req.body);
 
     const event = await Event.create({
       ...data,
@@ -66,7 +100,7 @@ const createEvent = async (req, res, next) => {
 
     return res.status(201).json({
       message: "Evento creado correctamente",
-      event
+      event: await withImage(event)
     });
   } catch (error) {
     next(error);
@@ -123,7 +157,7 @@ const getEvents = async (req, res, next) => {
     ]);
 
     return res.status(200).json({
-      events,
+      events: await withImages(events),
       total,
       page,
       pages: Math.ceil(total / limit)
@@ -142,7 +176,7 @@ const getMyEvents = async (req, res, next) => {
       createdAt: -1
     });
 
-    return res.status(200).json({ events });
+    return res.status(200).json({ events: await withImages(events) });
   } catch (error) {
     next(error);
   }
@@ -168,7 +202,7 @@ const getEventById = async (req, res, next) => {
       return res.status(404).json({ message: "Evento no encontrado" });
     }
 
-    return res.status(200).json({ event });
+    return res.status(200).json({ event: await withImage(event) });
   } catch (error) {
     next(error);
   }
@@ -194,9 +228,11 @@ const updateEvent = async (req, res, next) => {
       });
     }
 
-    EVENT_FIELDS.forEach((field) => {
-      if (req.body[field] !== undefined) event[field] = req.body[field];
-    });
+    if (!validImageKey(req, event.imageKey)) {
+      return res.status(403).json({ message: "Solo puedes usar imágenes que subiste tú" });
+    }
+
+    assignFields(event, req.body);
 
     if (event.endDate && event.endDate < event.date) {
       return res.status(400).json({
@@ -222,7 +258,7 @@ const updateEvent = async (req, res, next) => {
 
     return res.status(200).json({
       message: "Evento actualizado correctamente",
-      event
+      event: await withImage(event)
     });
   } catch (error) {
     next(error);
@@ -254,7 +290,7 @@ const publishEvent = async (req, res, next) => {
 
     return res.status(200).json({
       message: "Evento publicado correctamente",
-      event
+      event: await withImage(event)
     });
   } catch (error) {
     next(error);
@@ -286,7 +322,7 @@ const cancelEvent = async (req, res, next) => {
 
     return res.status(200).json({
       message: "Evento cancelado correctamente",
-      event
+      event: await withImage(event)
     });
   } catch (error) {
     next(error);

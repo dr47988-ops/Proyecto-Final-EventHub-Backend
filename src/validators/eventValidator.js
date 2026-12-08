@@ -1,6 +1,7 @@
 const { body, query, validationResult } = require("express-validator");
 const Event = require("../models/Event");
 const Category = require("../models/Category");
+const { EVENT_IMAGE_KEY } = require("../services/storageService");
 
 const validCategory = async (value) => {
   if (Event.CATEGORIES.includes(value)) return;
@@ -79,6 +80,11 @@ const eventFields = (required) => {
       .optional({ values: "falsy" })
       .isURL({ protocols: ["http", "https"], require_protocol: true })
       .withMessage("La URL de la imagen no es válida"),
+
+    body("imageKey")
+      .optional({ values: "null" })
+      .custom((value) => value === "" || EVENT_IMAGE_KEY.test(value))
+      .withMessage("La imagen subida no es válida"),
 
     body("price")
       .optional()

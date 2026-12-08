@@ -60,11 +60,18 @@ const eventSchema = new mongoose.Schema(
       maxlength: 200
     },
 
-    // URL de la imagen (la carga a S3 la hace la Persona 4)
+    // URL externa de la imagen (se mantiene para los datos existentes)
     imageUrl: {
       type: String,
       trim: true,
       default: ""
+    },
+
+    // Clave de la imagen en el bucket privado de S3.
+    // Al responder, la API la convierte en una URL firmada en imageUrl.
+    imageKey: {
+      type: String,
+      trim: true
     },
 
     price: {
