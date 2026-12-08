@@ -15,7 +15,9 @@ const reservationSchema = new mongoose.Schema({
   eventDate: { type: Date, required: true },
   unitPrice: { type: Number, required: true },
   tickets: [ticketSchema],
-  cancelledAt: Date
+  cancelledAt: Date,
+  // Lo marca la tarea diaria (Lambda) para enviar el recordatorio una sola vez
+  reminderSentAt: { type: Date, default: null }
 }, { timestamps: true });
 
 reservationSchema.index({ event: 1, user: 1, status: 1 });

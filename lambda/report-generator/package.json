@@ -1,0 +1,18 @@
+{
+  "name": "eventhub-report-generator",
+  "version": "1.0.0",
+  "description": "AWS Lambda que genera reportes PDF o CSV de los eventos de un organizador",
+  "type": "module",
+  "main": "index.mjs",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "mongodb": "^7.10.0",
+    "pdfkit": "^0.21.0"
+  }
+}

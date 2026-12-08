@@ -55,6 +55,8 @@ AWS_ACCESS_KEY_ID=
 AWS_SECRET_ACCESS_KEY=
 S3_BUCKET=
 SES_FROM=
+REPORTS_API_URL=
+REPORTS_API_SECRET=
 
 Las credenciales reales deben obtenerse de la persona encargada del proyecto. No deben subirse a GitHub.
 
@@ -78,6 +80,24 @@ Los correos se envían con Amazon SES (`src/services/emailService.js`):
 `SES_FROM` debe ser una identidad verificada en SES. Mientras la cuenta esté en el
 sandbox de SES, los destinatarios también deben estar verificados. El usuario IAM del
 backend solo necesita `ses:SendEmail` y `ses:SendRawEmail`.
+
+## Imágenes de eventos en Amazon S3
+
+El bucket es privado. `POST /api/uploads/event-image` (organizador o administrador) devuelve
+una URL firmada para que el navegador suba la imagen directo a S3 (JPG, PNG o WEBP, máximo
+5 MB, vence en 5 minutos). El evento guarda la clave en `imageKey` y la API responde
+`imageUrl` con una URL firmada de lectura que vence en 1 hora.
+
+## Reportes con AWS Lambda y API Gateway
+
+`POST /api/reports` llama a la función serverless `lambda/report-generator` a través de
+Amazon API Gateway. La Lambda consulta MongoDB, genera un PDF o CSV y lo guarda en S3.
+`GET /api/reports` lista los reportes y `GET /api/reports/:id/download` devuelve una URL
+firmada que vence en 5 minutos. Ver `lambda/report-generator/README.md`.
+
+```
+npm run test:lambda
+```
 
 ## Reservas y entradas
 
