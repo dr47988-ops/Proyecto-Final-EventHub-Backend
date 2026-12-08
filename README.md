@@ -50,11 +50,11 @@ JWT_SECRET=
 JWT_REFRESH_SECRET=
 GOOGLE_CLIENT_ID=
 FRONTEND_URL=http://localhost:5173
-SMTP_HOST=
-SMTP_PORT=587
-SMTP_USER=
-SMTP_PASSWORD=
-SMTP_FROM=
+AWS_REGION=us-east-1
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+S3_BUCKET=
+SES_FROM=
 
 Las credenciales reales deben obtenerse de la persona encargada del proyecto. No deben subirse a GitHub.
 
@@ -65,6 +65,19 @@ node src/server.js
 El servidor utiliza por defecto:
 
 http://localhost:3000
+
+## Correos con Amazon SES
+
+Los correos se envían con Amazon SES (`src/services/emailService.js`):
+
+- Verificación de correo y recuperación de contraseña.
+- Confirmación y cancelación de reservas. Se envían después de la transacción y sin
+  bloquear la respuesta: si el correo falla, la reserva no se ve afectada.
+- Recordatorios de eventos próximos (los usa la tarea programada).
+
+`SES_FROM` debe ser una identidad verificada en SES. Mientras la cuenta esté en el
+sandbox de SES, los destinatarios también deben estar verificados. El usuario IAM del
+backend solo necesita `ses:SendEmail` y `ses:SendRawEmail`.
 
 ## Reservas y entradas
 
