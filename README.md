@@ -109,7 +109,8 @@ en las próximas 24 horas, una sola vez gracias al campo `reminderSentAt`.
 
 La arquitectura, los flujos, los permisos IAM y las variables de AWS están en
 [`docs/aws.md`](docs/aws.md). La lista de evidencias para la entrega está en
-[`docs/evidencias.md`](docs/evidencias.md).
+[`docs/evidencias.md`](docs/evidencias.md). El diagrama de base de datos está en
+[`docs/base-de-datos.md`](docs/base-de-datos.md).
 
 ## Reservas y entradas
 
