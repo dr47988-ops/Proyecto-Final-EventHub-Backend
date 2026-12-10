@@ -1,0 +1,59 @@
+
+> backend@1.0.0 test:lambda
+> npm --prefix lambda/report-generator test
+
+
+> eventhub-report-generator@1.0.0 test
+> node --test test/*.test.mjs
+
+Tarea diaria iniciada 2026-12-08T05:00:00.000Z
+Tarea diaria terminada {"job":"daily","startedAt":"2026-12-08T05:00:00.000Z","reports":{"organizers":1,"created":1,"skipped":0,"emailed":1,"failed":0},"reminders":{"events":1,"sent":1,"failed":0}}
+Tarea diaria iniciada 2026-12-08T05:00:00.000Z
+Tarea diaria terminada {"job":"daily","startedAt":"2026-12-08T05:00:00.000Z","reports":{"organizers":1,"created":1,"skipped":0,"emailed":1,"failed":0},"reminders":{"events":1,"sent":1,"failed":0}}
+Tarea diaria iniciada 2026-12-08T05:00:00.000Z
+Tarea diaria terminada {"job":"daily","startedAt":"2026-12-08T05:00:00.000Z","reports":{"organizers":1,"created":1,"skipped":0,"emailed":1,"failed":0},"reminders":{"events":1,"sent":1,"failed":0}}
+Tarea diaria iniciada 2026-12-08T05:00:00.000Z
+Tarea diaria terminada {"job":"daily","startedAt":"2026-12-08T05:00:00.000Z","reports":{"organizers":1,"created":0,"skipped":1,"emailed":0,"failed":0},"reminders":{"events":1,"sent":0,"failed":0}}
+Tarea diaria iniciada 2026-12-08T05:00:00.000Z
+Tarea diaria terminada {"job":"daily","startedAt":"2026-12-08T05:00:00.000Z","reports":{"organizers":1,"created":1,"skipped":0,"emailed":0,"failed":1},"reminders":{"events":1,"sent":0,"failed":1}}
+ÔûÂ Tarea diaria
+  Ô£ö genera el reporte del organizador, lo registra y le avisa por correo (106.3069ms)
+  Ô£ö env├¡a recordatorios solo de reservas confirmadas de eventos en las pr├│ximas 24 horas (18.2804ms)
+  Ô£ö si se ejecuta dos veces no repite reportes ni recordatorios (18.7143ms)
+  Ô£ö si SES falla libera la marca del recordatorio para reintentar (20.4276ms)
+  Ô£ö calcula el inicio del d├¡a en Costa Rica (1.6932ms)
+Ô£ö Tarea diaria (168.1846ms)
+Reporte generado {"key":"reports/507f1f77bcf86cd799439011/20261207T123456-7ce3cf.pdf","size":2374}
+ÔûÂ summarize
+  Ô£ö calcula filas y totales (5.6461ms)
+Ô£ö summarize (9.8065ms)
+ÔûÂ CSV
+  Ô£ö escapa comillas y comas, y evita la inyecci├│n de f├│rmulas (5.2531ms)
+Ô£ö CSV (5.6977ms)
+ÔûÂ PDF
+  Ô£ö genera un PDF v├ílido (90.0995ms)
+  Ô£ö genera un PDF aunque no haya eventos (19.6537ms)
+Ô£ö PDF (110.2726ms)
+ÔûÂ parseRequest
+  Ô£ö acepta una solicitud v├ílida (1.3271ms)
+  Ô£ö rechaza {} (1.0635ms)
+  Ô£ö rechaza {"organizerId":"x"} (0.4969ms)
+  Ô£ö rechaza {"organizerId":"507f1f77bcf86cd799439011","format":"xlsx"} (0.1842ms)
+  Ô£ö rechaza {"organizerId":"507f1f77bcf86cd799439011","from":"no-fecha"} (0.1832ms)
+  Ô£ö rechaza {"organizerId":"507f1f77bcf86cd799439011","from":"2027-02-01","to":"2027-01-01"} (0.171ms)
+  Ô£ö rechaza {"organizerId":{"$ne":null}} (0.177ms)
+Ô£ö parseRequest (4.857ms)
+ÔûÂ handleHttp
+  Ô£ö rechaza sin el secreto correcto (1.0866ms)
+  Ô£ö responde 400 ante datos inv├ílidos (0.9812ms)
+  Ô£ö genera el reporte, lo sube a S3 y devuelve la clave (20.2286ms)
+  Ô£ö si S3 falla responde 500 sin detalles internos (2.3627ms)
+Ô£ö handleHttp (25.7319ms)
+Ôä╣ tests 20
+Ôä╣ suites 6
+Ôä╣ pass 20
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 1676.6515

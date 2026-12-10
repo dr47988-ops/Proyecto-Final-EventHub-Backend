@@ -1,0 +1,19 @@
+
+> backend@1.0.0 test:integration
+> node --test integration/reservations.cjs
+
+ÔûÂ Reservas con MongoDB replica set
+  Ô£ö Solo una solicitud concurrente obtiene el ├║ltimo cupo (1714.1395ms)
+  Ô£ö Cancelar dos veces devuelve el cupo una sola vez y protege el historial (1899.292ms)
+  Ô£ö Solo un verificador autorizado puede consumir el QR, una vez (1004.4038ms)
+  Ô£ö Las reservas alimentan las estad├¡sticas y cancelar el evento invalida el QR (891.346ms)
+  Ô£ö Protege las funciones administrativas e integra categor├¡as en eventos (392.007ms)
+Ô£ö Reservas con MongoDB replica set (12971.6439ms)
+Ôä╣ tests 5
+Ôä╣ suites 1
+Ôä╣ pass 5
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 22239.9518
