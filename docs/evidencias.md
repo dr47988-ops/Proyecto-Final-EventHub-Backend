@@ -52,8 +52,8 @@ Estado: ⬜ pendiente · ✅ hecha
 
 | # | Archivo | Qué capturar | Estado |
 |---|---|---|---|
-| 23 | `23-tests-backend.txt` | Terminal con `npm test` en verde | ✅ |
-| 24 | `24-tests-lambda.txt` | Terminal con `npm run test:lambda` en verde | ✅ |
+| 23 | `23-tests-backend.txt` | Terminal con `npm test` en verde (136 pruebas) | ✅ |
+| 24 | `24-tests-lambda.txt` | Terminal con `npm run test:lambda` en verde (20 pruebas) | ✅ |
 
 ## Seguridad y costos
 
