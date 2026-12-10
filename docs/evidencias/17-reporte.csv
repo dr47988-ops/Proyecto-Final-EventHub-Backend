@@ -1,0 +1,3 @@
+﻿Evento,Fecha,Ciudad,Estado,Capacidad,Entradas vendidas,Disponibles,Ocupación (%),Reservas confirmadas,Reservas canceladas,Entradas verificadas,Ingresos (CRC)
+Taller de nube AWS - Demo EventHub,2026-12-11T00:00:00.000Z,Ciudad Quesada,Publicado,50,1,49,2,1,1,0,0
+TOTAL,,,1 eventos,50,1,49,2,1,1,0,0
