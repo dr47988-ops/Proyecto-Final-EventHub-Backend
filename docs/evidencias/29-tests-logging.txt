@@ -1,0 +1,679 @@
+
+> backend@1.0.0 test
+> jest --runInBand
+
+PASS tests/events.test.js
+  ÔùÅ Console
+
+    console.log
+      [2026-12-10T18:45:51.246Z] POST /api/events 401 - 39ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.285Z] POST /api/events 403 - 6ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.324Z] POST /api/events 201 - 24ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.354Z] POST /api/events 201 - 10ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.381Z] POST /api/events 400 - 10ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.404Z] POST /api/events 400 - 7ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.427Z] POST /api/events 400 - 8ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.439Z] GET /api/events 200 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.453Z] GET /api/events 200 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.466Z] GET /api/events 200 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.479Z] GET /api/events 200 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.489Z] GET /api/events 400 - 4ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.498Z] GET /api/events/123 400 - 1ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.508Z] GET /api/events/607f1f77bcf86cd799439021 404 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.518Z] GET /api/events/607f1f77bcf86cd799439021 200 - 1ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.530Z] GET /api/events/607f1f77bcf86cd799439021 404 - 1ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.545Z] GET /api/events/607f1f77bcf86cd799439021 200 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.560Z] GET /api/events/607f1f77bcf86cd799439021 404 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.577Z] GET /api/events/mine 200 - 4ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.591Z] GET /api/events/mine 403 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.609Z] PUT /api/events/607f1f77bcf86cd799439021 200 - 6ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.628Z] PUT /api/events/607f1f77bcf86cd799439021 403 - 6ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.643Z] PUT /api/events/607f1f77bcf86cd799439021 200 - 4ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.658Z] PUT /api/events/607f1f77bcf86cd799439021 200 - 4ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.673Z] PUT /api/events/607f1f77bcf86cd799439021 400 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.689Z] PUT /api/events/607f1f77bcf86cd799439021 400 - 4ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.699Z] PATCH /api/events/607f1f77bcf86cd799439021/publish 200 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.709Z] PATCH /api/events/607f1f77bcf86cd799439021/publish 400 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.719Z] PATCH /api/events/607f1f77bcf86cd799439021/publish 403 - 1ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.730Z] PATCH /api/events/607f1f77bcf86cd799439021/cancel 200 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.739Z] PATCH /api/events/607f1f77bcf86cd799439021/cancel 400 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:51.749Z] PATCH /api/events/607f1f77bcf86cd799439021/cancel 403 - 1ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+PASS tests/auth.test.js
+  ÔùÅ Console
+
+    console.log
+      [2026-12-10T18:45:54.070Z] POST /api/auth/register 201 - 358ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:54.084Z] POST /api/auth/register 409 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:54.095Z] POST /api/auth/register 400 - 4ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:54.103Z] POST /api/auth/register 400 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:54.120Z] POST /api/auth/login 200 - 6ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:54.130Z] POST /api/auth/login 401 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:54.143Z] POST /api/auth/login 403 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:54.154Z] POST /api/auth/refresh 401 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:54.165Z] POST /api/auth/logout 200 - 1ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:54.177Z] POST /api/auth/logout 200 - 1ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:54.194Z] POST /api/auth/forgot-password 200 - 7ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:54.207Z] POST /api/auth/forgot-password 200 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:54.220Z] POST /api/auth/reset-password 400 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:54.231Z] POST /api/auth/reset-password 400 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:54.241Z] POST /api/auth/verify-email 200 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:54.252Z] POST /api/auth/verify-email 400 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:54.263Z] POST /api/auth/verify-email 400 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:54.273Z] POST /api/auth/verify-email 400 - 1ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:54.287Z] POST /api/auth/login 403 - 4ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:54.300Z] POST /api/auth/refresh 200 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+PASS tests/uploads.test.js
+  ÔùÅ Console
+
+    console.log
+      [2026-12-10T18:45:55.639Z] POST /api/uploads/event-image 401 - 11ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:55.653Z] POST /api/uploads/event-image 403 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:55.662Z] POST /api/uploads/event-image 400 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:55.672Z] POST /api/uploads/event-image 400 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:55.685Z] POST /api/uploads/event-image 400 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:55.697Z] POST /api/uploads/event-image 400 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:55.710Z] POST /api/uploads/event-image 400 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:55.721Z] POST /api/uploads/event-image 400 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:55.770Z] POST /api/uploads/event-image 201 - 38ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:55.815Z] POST /api/events 201 - 32ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:55.824Z] POST /api/events 403 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:55.832Z] POST /api/events 400 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:55.844Z] PUT /api/events/607f1f77bcf86cd799439021 200 - 5ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:55.853Z] PUT /api/events/607f1f77bcf86cd799439021 200 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:55.862Z] GET /api/events 200 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+PASS tests/comments.test.js
+  ÔùÅ Console
+
+    console.log
+      [2026-12-10T18:45:57.407Z] GET /api/events/607f1f77bcf86cd799439021/comments 200 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:57.420Z] GET /api/events/607f1f77bcf86cd799439021/comments 200 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:57.429Z] GET /api/events/abc/comments 400 - 1ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:57.449Z] POST /api/events/607f1f77bcf86cd799439021/comments 401 - 11ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:57.465Z] POST /api/events/607f1f77bcf86cd799439021/comments 201 - 5ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:57.481Z] POST /api/events/607f1f77bcf86cd799439021/comments 400 - 4ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:57.496Z] POST /api/events/607f1f77bcf86cd799439021/comments 400 - 4ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:57.523Z] POST /api/events/607f1f77bcf86cd799439021/comments 403 - 9ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:57.546Z] POST /api/events/607f1f77bcf86cd799439021/comments 404 - 4ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:57.565Z] POST /api/events/607f1f77bcf86cd799439021/comments 409 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:57.585Z] POST /api/events/607f1f77bcf86cd799439021/comments 403 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:57.602Z] POST /api/events/607f1f77bcf86cd799439021/comments 201 - 4ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:57.621Z] PUT /api/comments/707f1f77bcf86cd799439031 200 - 4ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:57.639Z] PUT /api/comments/707f1f77bcf86cd799439031 403 - 4ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:57.657Z] PUT /api/comments/707f1f77bcf86cd799439031 403 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:57.670Z] PUT /api/comments/707f1f77bcf86cd799439031 404 - 4ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:57.682Z] DELETE /api/comments/707f1f77bcf86cd799439031 200 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:57.694Z] DELETE /api/comments/707f1f77bcf86cd799439031 403 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:57.706Z] DELETE /api/comments/707f1f77bcf86cd799439031 200 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+PASS tests/adminUsers.test.js
+  ÔùÅ Console
+
+    console.log
+      [2026-12-10T18:45:59.286Z] GET /api/admin/users 401 - 13ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:59.311Z] GET /api/admin/users 403 - 5ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:59.350Z] GET /api/admin/users 200 - 5ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:59.379Z] PATCH /api/admin/users/507f1f77bcf86cd799439012/role 400 - 18ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:59.397Z] PATCH /api/admin/users/507f1f77bcf86cd799439011/role 403 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:59.413Z] PATCH /api/admin/users/507f1f77bcf86cd799439012/role 200 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:59.426Z] PATCH /api/admin/users/507f1f77bcf86cd799439012/status 400 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:59.440Z] PATCH /api/admin/users/507f1f77bcf86cd799439011/status 403 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:45:59.458Z] PATCH /api/admin/users/507f1f77bcf86cd799439012/status 200 - 4ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+PASS tests/organizerStats.test.js
+  ÔùÅ Console
+
+    console.log
+      [2026-12-10T18:46:00.877Z] GET /api/organizer/stats 401 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:00.892Z] GET /api/organizer/stats 403 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:00.904Z] GET /api/organizer/stats 200 - 4ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:00.920Z] GET /api/organizer/stats 200 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:00.938Z] GET /api/organizer/stats 200 - 4ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:00.957Z] GET /api/organizer/stats 200 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:00.971Z] GET /api/organizer/stats 200 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+PASS tests/reservationEmails.test.js
+PASS tests/emailVerification.test.js
+  ÔùÅ Console
+
+    console.log
+      [2026-12-10T18:46:04.403Z] POST /api/auth/resend-verification 200 - 15ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:04.418Z] POST /api/auth/resend-verification 200 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:04.429Z] POST /api/auth/resend-verification 200 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:04.442Z] POST /api/auth/resend-verification 400 - 4ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:04.458Z] POST /api/auth/resend-verification 200 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:04.474Z] POST /api/auth/resend-verification 429 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+PASS tests/reports.test.js
+  ÔùÅ Console
+
+    console.log
+      [2026-12-10T18:46:05.906Z] POST /api/reports 401 - 1ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:05.919Z] POST /api/reports 403 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:05.940Z] POST /api/reports 201 - 10ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:05.952Z] POST /api/reports 400 - 1ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:05.960Z] POST /api/reports 400 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:05.967Z] POST /api/reports 400 - 1ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:05.976Z] POST /api/reports 502 - 1ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:05.987Z] POST /api/reports 502 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:05.997Z] POST /api/reports 502 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:06.007Z] POST /api/reports 503 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:06.017Z] GET /api/reports 200 - 1ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:06.050Z] GET /api/reports/907f1f77bcf86cd799439051/download 200 - 21ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:06.064Z] GET /api/reports/907f1f77bcf86cd799439051/download 404 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:06.083Z] GET /api/reports/907f1f77bcf86cd799439051/download 200 - 7ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:06.101Z] GET /api/reports/abc/download 400 - 3ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+PASS tests/reservations.test.js
+  ÔùÅ Console
+
+    console.log
+      [2026-12-10T18:46:07.686Z] POST /api/reservations 401 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:07.692Z] GET /api/reservations/mine 401 - 2ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:07.694Z] POST /api/reservations/tickets/verify 401 - 1ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:07.697Z] GET /api/admin/stats 401 - 1ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+    console.log
+      [2026-12-10T18:46:07.699Z] PUT /api/categories/cine 401 - 1ms
+
+      at ServerResponse.log (src/middlewares/loggerMiddleware.js:8:13)
+
+PASS tests/emailService.test.js
+
+Test Suites: 11 passed, 11 total
+Tests:       136 passed, 136 total
+Snapshots:   0 total
+Time:        21.389 s, estimated 22 s
+Ran all test suites.

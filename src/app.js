@@ -2,7 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const helmet = require("helmet");
-
+const loggerMiddleware = require("./middlewares/loggerMiddleware");
 const authRoutes = require("./routes/authRoutes");
 const adminUserRoutes = require("./routes/adminUserRoutes");
 const eventRoutes = require("./routes/eventRoutes");
@@ -13,10 +13,12 @@ const categoryRoutes = require("./routes/categoryRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
 const reportRoutes = require("./routes/reportRoutes");
 const errorMiddleware = require("./middlewares/errorMiddleware");
+
 const swaggerSpec = require("./config/scalar");
 const { apiReference } = require("@scalar/express-api-reference");
 
 const app = express();
+app.use(loggerMiddleware);
 
 // ======================================
 // SEGURIDAD CON HELMET

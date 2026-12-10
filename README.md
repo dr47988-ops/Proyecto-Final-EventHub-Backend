@@ -1,3 +1,4 @@
+
 # EventHub - Backend
 
 EventHub es una plataforma Full Stack para la publicación, administración y reservación de eventos, desarrollada como proyecto final de Ingeniería en Software de la Universidad Técnica Nacional (UTN).
@@ -8,6 +9,7 @@ El backend proporciona una API REST encargada de la autenticación, autorizació
 
 - Frontend (Vercel): https://eventhub-frontend-flax.vercel.app
 - Backend (Render): https://eventhub-backend-mv0l.onrender.com
+- Documentación de la API: https://eventhub-backend-mv0l.onrender.com/reference
 
 ## Tecnologías utilizadas
 
@@ -16,7 +18,13 @@ El backend proporciona una API REST encargada de la autenticación, autorizació
 - MongoDB Atlas
 - Mongoose
 - JWT
+- bcrypt
 - Google OAuth 2.0
+- express-validator
+- Helmet
+- express-rate-limit
+- CORS
+- cookie-parser
 - Scalar / OpenAPI
 - Jest
 - Supertest
@@ -56,10 +64,58 @@ El backend proporciona una API REST encargada de la autenticación, autorizació
 - Gestión de sesiones.
 - Control de acceso basado en roles.
 - Protección de rutas y recursos.
+- Hash de contraseñas mediante bcrypt.
+- Validación de entradas mediante express-validator.
 - Configuración de CORS.
 - Encabezados de seguridad mediante Helmet.
 - Limitación de solicitudes mediante rate limiting.
+- Manejo centralizado de errores.
+- Middleware de logging de solicitudes HTTP.
 - Administración de credenciales mediante variables de entorno.
+
+## Middlewares
+
+El backend utiliza middlewares para gestionar la seguridad, el procesamiento de solicitudes y el control de acceso.
+
+| Middleware | Responsabilidad |
+|---|---|
+| authMiddleware.js | Autenticación de usuarios |
+| roleMiddleware.js | Autorización según el rol |
+| optionalAuth.js | Autenticación opcional |
+| emailVerificationLimiter.js | Limitación de solicitudes de verificación |
+| passwordResetLimiter.js | Limitación de solicitudes de recuperación |
+| errorMiddleware.js | Manejo centralizado de errores |
+| loggerMiddleware.js | Registro de solicitudes HTTP |
+| Helmet | Encabezados de seguridad HTTP |
+| CORS | Control de orígenes permitidos |
+| express-validator | Validación de datos |
+| cookie-parser | Procesamiento de cookies |
+
+### Logging de solicitudes HTTP
+
+El middleware se encuentra en:
+
+`src/middlewares/loggerMiddleware.js`
+
+Se integra globalmente en `src/app.js` antes de las rutas y los demás middlewares.
+
+Registra:
+
+- Fecha y hora de la solicitud.
+- Método HTTP.
+- Ruta solicitada.
+- Código de respuesta HTTP.
+- Tiempo de ejecución en milisegundos.
+
+Ejemplo de registro:
+
+```text
+[2026-12-10T18:45:54.120Z] POST /api/auth/login 200 - 6ms
+```
+
+El middleware no registra cuerpos de solicitudes, cookies, encabezados de autorización ni parámetros de consulta.
+
+Su funcionamiento fue comprobado mediante las 136 pruebas automatizadas del backend, sin presentar fallos.
 
 ## Roles del sistema
 
@@ -99,6 +155,49 @@ flowchart TD
 El frontend consume los endpoints de la API REST. El backend procesa las solicitudes, aplica las reglas de negocio y se comunica con MongoDB y los servicios Cloud.
 
 La función Lambda es independiente del servidor Express y dispone de su propia configuración y dependencias.
+
+### Estructura del backend
+
+```text
+src/
+├── config/
+├── controllers/
+├── middlewares/
+├── models/
+├── routes/
+├── services/
+├── utils/
+├── validators/
+├── app.js
+└── server.js
+
+docs/
+├── evidencias/
+├── aws.md
+├── base-de-datos.md
+└── evidencias.md
+
+lambda/
+└── report-generator/
+
+tests/
+integration/
+```
+
+Responsabilidades principales:
+
+- `config`: configuración de MongoDB y documentación Scalar.
+- `controllers`: procesamiento de solicitudes y reglas de negocio.
+- `middlewares`: autenticación, autorización, logging y manejo de errores.
+- `models`: modelos y esquemas de MongoDB.
+- `routes`: definición de endpoints.
+- `services`: servicios reutilizables e integraciones externas.
+- `utils`: funciones auxiliares.
+- `validators`: validación de datos.
+- `tests`: pruebas automatizadas del backend.
+- `integration`: pruebas de integración.
+- `lambda`: función serverless independiente.
+- `docs`: documentación técnica y evidencias.
 
 ## Base de datos
 
@@ -184,9 +283,28 @@ http://localhost:3000
 
 La API REST dispone de documentación mediante Scalar y OpenAPI.
 
-Los módulos de la API incluyen autenticación, usuarios, eventos, categorías, reservaciones, entradas digitales, comentarios, estadísticas, carga de imágenes y reportes.
+- Documentación local: http://localhost:3000/reference
+- Documentación en producción: https://eventhub-backend-mv0l.onrender.com/reference
 
-Al ejecutar el backend localmente, la documentación permite consultar los endpoints y sus parámetros según la configuración de Scalar del proyecto.
+La configuración se encuentra en:
+
+`src/config/scalar.js`
+
+### Módulos principales de la API
+
+| Ruta base | Módulo |
+|---|---|
+| `/api/auth` | Autenticación |
+| `/api/admin` | Administración |
+| `/api/events` | Eventos |
+| `/api/comments` | Comentarios y calificaciones |
+| `/api/organizer` | Estadísticas del organizador |
+| `/api/reservations` | Reservaciones y entradas digitales |
+| `/api/categories` | Categorías |
+| `/api/uploads` | Carga de imágenes |
+| `/api/reports` | Reportes |
+
+La documentación de Scalar permite consultar los endpoints, métodos HTTP, parámetros y requisitos de autenticación según las operaciones documentadas.
 
 ## Integraciones Cloud
 
@@ -207,7 +325,8 @@ Los correos se envían con Amazon SES mediante `src/services/emailService.js`.
 - Recuperación de contraseña.
 - Confirmación de reservaciones.
 - Confirmación de cancelaciones.
-- Recordatorios de eventos próximos.
+- Recordatorios de eventos próximos mediante la tarea programada.
+- Notificaciones de reportes automáticos.
 
 Los correos de reservaciones se envían después de la transacción y sin bloquear la respuesta. Si el envío falla, la reservación no se ve afectada.
 
@@ -272,6 +391,8 @@ Sus responsabilidades incluyen:
 
 El campo `reminderSentAt` permite evitar el envío repetido de recordatorios.
 
+Las evidencias de la configuración y ejecución de la tarea se encuentran en `docs/evidencias/`.
+
 ## Reservaciones y entradas digitales
 
 Las operaciones de reservación, cancelación y verificación utilizan transacciones de MongoDB.
@@ -303,6 +424,20 @@ El proyecto utiliza Jest y Supertest para comprobar el funcionamiento de los ser
 ```bash
 npm test
 ```
+
+Los módulos evaluados incluyen:
+
+- Autenticación.
+- Verificación de correo electrónico.
+- Administración de usuarios.
+- Gestión de eventos.
+- Comentarios y calificaciones.
+- Reservaciones.
+- Estadísticas del organizador.
+- Carga de imágenes.
+- Generación de reportes.
+- Servicios de correo electrónico.
+- Notificaciones de reservaciones.
 
 ### Pruebas de la función Lambda
 
@@ -339,9 +474,27 @@ No se debe utilizar una base de datos de producción para ejecutar las pruebas d
 | Integración | 5 |
 | Total | 161 |
 
-Estos resultados corresponden a la última ejecución consolidada de las pruebas automatizadas durante el desarrollo.
+Las 161 pruebas fueron aprobadas durante las ejecuciones realizadas en el desarrollo del proyecto.
 
-Las evidencias se encuentran en la documentación del proyecto.
+El 10 de diciembre de 2026 se ejecutaron nuevamente las pruebas del backend después de incorporar el middleware de logging, obteniendo los siguientes resultados:
+
+| Indicador | Resultado |
+|---|---|
+| Suites aprobadas | 11 de 11 |
+| Pruebas aprobadas | 136 de 136 |
+| Pruebas fallidas | 0 |
+| Tiempo de ejecución | 21.389 segundos |
+| Porcentaje de aprobación | 100% |
+
+Las pruebas de Lambda e integración corresponden a las ejecuciones anteriores.
+
+### Evidencias de pruebas
+
+- [Pruebas de autenticación](docs/evidencias/25-tests-autenticacion.txt)
+- [Pruebas completas del backend](docs/evidencias/26-tests-backend-completo.txt)
+- [Pruebas completas de Lambda](docs/evidencias/27-tests-lambda-completo.txt)
+- [Pruebas de integración](docs/evidencias/28-tests-integracion.txt)
+- [Pruebas posteriores a la implementación del logging](docs/evidencias/29-tests-logging.txt)
 
 ## Documentación técnica y evidencias
 
@@ -361,6 +514,8 @@ La rama `main` contiene la versión destinada a producción.
 Las variables de entorno se configuran desde el panel de Render, sin almacenar secretos en el repositorio.
 
 El frontend se encuentra desplegado en Vercel y se comunica con el backend mediante solicitudes HTTP.
+
+Los registros de solicitudes HTTP generados por el middleware de logging pueden consultarse en los logs del servicio de Render una vez desplegada la versión que lo incorpora.
 
 ## Repositorio del frontend
 
