@@ -1,0 +1,12 @@
+
+> backend@1.0.0 test
+> jest --runInBand tests/auth.test.js tests/emailVerification.test.js
+
+PASS tests/auth.test.js
+PASS tests/emailVerification.test.js
+
+Test Suites: 2 passed, 2 total
+Tests:       26 passed, 26 total
+Snapshots:   0 total
+Time:        4.41 s, estimated 7 s
+Ran all test suites matching tests/auth.test.js|tests/emailVerification.test.js.
