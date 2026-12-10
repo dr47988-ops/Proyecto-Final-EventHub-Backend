@@ -1,4 +1,3 @@
-
 const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
@@ -23,8 +22,6 @@ const app = express();
 // SEGURIDAD CON HELMET
 // ======================================
 
-// Política de seguridad para Scalar.
-// Se permite el script de su interfaz de documentación.
 const scalarHelmet = helmet({
   contentSecurityPolicy: {
     directives: {
@@ -38,21 +35,30 @@ const scalarHelmet = helmet({
   }
 });
 
-// Helmet general para las demás rutas
+const generalHelmet = helmet();
+
 app.use((req, res, next) => {
   if (req.path.startsWith("/reference")) {
     return scalarHelmet(req, res, next);
   }
 
-  return helmet()(req, res, next);
+  return generalHelmet(req, res, next);
 });
 
 // ======================================
 // CONFIGURACIÓN DE CORS
 // ======================================
+
+const allowedOrigins = (
+  process.env.FRONTEND_URL || "http://localhost:5173"
+)
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: allowedOrigins,
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"]
@@ -62,12 +68,14 @@ app.use(
 // ======================================
 // MIDDLEWARES
 // ======================================
+
 app.use(express.json());
 app.use(cookieParser());
 
 // ======================================
 // RUTA DE PRUEBA
 // ======================================
+
 app.get("/", (req, res) => {
   res.status(200).json({
     mensaje: "Bienvenido a la API de EventHub",
@@ -78,12 +86,14 @@ app.get("/", (req, res) => {
 // ======================================
 // RUTAS DE AUTENTICACIÓN
 // ======================================
+
 app.use("/api/auth", authRoutes);
 app.use("/api/admin", adminUserRoutes);
 
 // ======================================
 // EVENTOS, COMENTARIOS Y ORGANIZADOR
 // ======================================
+
 app.use("/api/events", eventRoutes);
 app.use("/api/comments", commentRoutes);
 app.use("/api/organizer", organizerRoutes);
@@ -95,6 +105,7 @@ app.use("/api/reports", reportRoutes);
 // ======================================
 // DOCUMENTACIÓN SCALAR
 // ======================================
+
 app.use(
   "/reference",
   apiReference({
@@ -106,9 +117,11 @@ app.use(
 // ======================================
 // MANEJO CENTRALIZADO DE ERRORES
 // ======================================
+
 app.use(errorMiddleware);
 
 // ======================================
 // EXPORTAR APLICACIÓN
 // ======================================
+
 module.exports = app;

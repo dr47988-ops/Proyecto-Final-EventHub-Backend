@@ -6,7 +6,8 @@
   "scripts": {
     "test": "jest --runInBand",
     "test:integration": "node --test integration/reservations.cjs",
-    "test:lambda": "npm --prefix lambda/report-generator test"
+    "test:lambda": "npm --prefix lambda/report-generator test",
+    "start": "node src/server.js"
   },
   "keywords": [],
   "author": "",

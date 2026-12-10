@@ -1,4 +1,3 @@
-
 const swaggerJsdoc = require("swagger-jsdoc");
 
 const options = {
@@ -8,12 +7,12 @@ const options = {
       title: "EventHub API",
       version: "1.0.0",
       description:
-        "Documentación de la API REST de EventHub. Módulo de autenticación, usuarios y seguridad."
+        "Documentación de la API REST de EventHub. Autenticación, usuarios, eventos, reservaciones, administración y reportes."
     },
     servers: [
       {
-        url: "http://localhost:3000",
-        description: "Servidor local"
+        url: "/",
+        description: "Servidor EventHub"
       }
     ],
     components: {
@@ -26,7 +25,7 @@ const options = {
         cookieAuth: {
           type: "apiKey",
           in: "cookie",
-          name: "refreshToken"
+          name: "eventhub_refresh"
         }
       }
     }
