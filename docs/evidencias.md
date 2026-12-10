@@ -11,21 +11,21 @@ Estado: ⬜ pendiente · ✅ hecha
 | # | Archivo | Qué capturar | Estado |
 |---|---|---|---|
 | 1 | `01-ses-identidad.jpg` | SES → Identities: el remitente en estado *Verified* | ✅ |
-| 2 | `02-correo-verificacion.png` | Bandeja de entrada: correo de verificación de cuenta | ⬜ |
-| 3 | `03-correo-recuperacion.png` | Correo de recuperación de contraseña | ⬜ |
-| 4 | `04-correo-reserva.png` | Correo de confirmación de reserva | ⬜ |
-| 5 | `05-correo-cancelacion.png` | Correo de cancelación de reserva | ⬜ |
-| 6 | `06-correo-recordatorio.png` | Correo de recordatorio de un evento en las próximas 24 horas | ⬜ |
-| 7 | `07-correo-reporte-diario.png` | Correo "Tu reporte diario está listo" | ⬜ |
+| 2 | `02-correo-verificacion.jpg` | Bandeja de entrada: correo de verificación de cuenta | ✅ |
+| 3 | `03-correo-recuperacion.jpg` | Correo de recuperación de contraseña | ✅ |
+| 4 | `04-correo-reserva.jpg` | Correo de confirmación de reserva | ✅ |
+| 5 | `05-correo-cancelacion.jpg` | Correo de cancelación de reserva | ✅ |
+| 6 | `06-correo-recordatorio.jpg` | Correo de recordatorio de un evento en las próximas 24 horas | ✅ |
+| 7 | `07-correo-reporte-diario.jpg` | Correo "Tu reporte diario está listo" | ✅ |
 
 ## Almacenamiento en S3 (RC-03)
 
 | # | Archivo | Qué capturar | Estado |
 |---|---|---|---|
 | 8 | `08-s3-bucket-privado.jpg` | S3 → bucket → Permissions: *Block all public access* activado | ✅ |
-| 9 | `09-s3-imagenes.png` | Objetos en `events/images/` | ⬜ |
-| 10 | `10-s3-reportes.png` | Objetos en `reports/` | ⬜ |
-| 11 | `11-app-imagen-evento.png` | Formulario de evento con la imagen subida y la tarjeta del evento mostrándola | ⬜ |
+| 9 | `09-s3-imagenes.jpg` | Objetos en `events/images/` | ✅ |
+| 10 | `10-s3-reportes.jpg` | Objetos en `reports/` | ✅ |
+| 11 | `11-app-imagen-evento.jpg`, `11b-app-imagen-evento-detalle.jpg` | Formulario de evento con la imagen subida y la tarjeta del evento mostrándola | ✅ |
 | 12 | `12-s3-acceso-denegado.txt` | Abrir la URL de un objeto sin firma: *AccessDenied* | ✅ |
 
 ## Lambda y API Gateway (RC-01, RC-02)
@@ -34,10 +34,10 @@ Estado: ⬜ pendiente · ✅ hecha
 |---|---|---|---|
 | 13 | `13-lambda-funcion.jpg` | Lambda → `eventhub-report-generator`: diagrama con el disparador de API Gateway y EventBridge | ✅ |
 | 14 | `14-api-gateway-ruta.jpg` | API Gateway → `eventhub-reports-api` → ruta `POST /reports` integrada con la Lambda | ✅ |
-| 15 | `15-app-generar-reporte.png` | Panel del organizador: reporte generado en la lista | ⬜ |
-| 16 | `16-reporte-pdf.png` | El PDF descargado abierto | ⬜ |
-| 17 | `17-reporte-csv.png` | El CSV abierto en Excel | ⬜ |
-| 18 | `18-cloudwatch-reporte.png` | CloudWatch Logs de una invocación desde el backend | ⬜ |
+| 15 | `15-app-generar-reporte.jpg` | Panel del organizador: reporte generado en la lista | ✅ |
+| 16 | `16-reporte-pdf.jpg` | El PDF descargado abierto | ✅ |
+| 17 | `17-reporte.csv` | El CSV abierto en Excel | ✅ |
+| 18 | `18-cloudwatch-reporte.jpg` | CloudWatch Logs de una invocación desde el backend | ✅ |
 | 19 | `19-api-sin-secreto.jpg` | Llamada a API Gateway sin el secreto: respuesta 401 | ✅ |
 
 ## Tarea programada (RC-04)
@@ -45,8 +45,8 @@ Estado: ⬜ pendiente · ✅ hecha
 | # | Archivo | Qué capturar | Estado |
 |---|---|---|---|
 | 20 | `20-scheduler.jpg`, `20b-scheduler-destino.jpg` | EventBridge → Schedules → `eventhub-daily-job`: cron, zona horaria y destino | ✅ |
-| 21 | `21-cloudwatch-tarea-diaria.png` | CloudWatch Logs: "Tarea diaria terminada" con el resumen, a las 23:00 | ⬜ |
-| 22 | `22-app-reporte-automatico.png` | Panel del organizador: reporte con origen "Automático" | ⬜ |
+| 21 | `21-cloudwatch-tarea-diaria.jpg`, `21a-lambda-tarea-diaria.jpg`, `21b-lambda-tarea-diaria.jpg` | CloudWatch Logs: "Tarea diaria terminada" con el resumen, a las 23:00 | ✅ |
+| 22 | `22-app-reporte-automatico.jpg` | Panel del organizador: reporte con origen "Automático" | ✅ |
 
 ## Pruebas automatizadas
 
