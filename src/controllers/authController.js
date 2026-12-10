@@ -439,6 +439,63 @@ const verifyEmail = async (req, res) => {
   }
 };
 
+
+// ======================================
+// REENVIAR CORREO DE VERIFICACIÓN
+// ======================================
+const resendVerificationEmail = async (req, res) => {
+  try {
+    const { email } = req.body || {};
+
+    if (typeof email !== "string" || !email.trim()) {
+      return res.status(400).json({
+        message: "Debes ingresar un correo válido"
+      });
+    }
+
+    const genericMessage =
+      "Si existe una cuenta activa pendiente de verificación, recibirás un nuevo enlace cuando el servicio de correo esté disponible.";
+
+    const user = await User.findOne({
+      email: email.trim().toLowerCase(),
+      isActive: true,
+      isEmailVerified: false
+    });
+
+    if (user) {
+      try {
+        const verificationToken =
+          await createEmailVerificationToken(user._id);
+
+        await sendVerificationEmail(
+          user.email,
+          verificationToken
+        );
+      } catch (emailError) {
+        console.error(
+          "Error al reenviar verificación:",
+          emailError.message
+        );
+      }
+    }
+
+    return res.status(200).json({
+      message: genericMessage
+    });
+
+  } catch (error) {
+    console.error(
+      "Error al procesar reenvío de verificación:",
+      error.message
+    );
+
+    return res.status(500).json({
+      message:
+        "No se pudo procesar la solicitud. Inténtalo más tarde."
+    });
+  }
+};
+
 // ======================================
 // SOLICITAR RECUPERACIÓN DE CONTRASEÑA
 // ======================================
@@ -592,12 +649,15 @@ const resetPassword = async (req, res) => {
 // ======================================
 // EXPORTAR FUNCIONES
 // ======================================
+
 module.exports = {
   register,
   login,
   refresh,
   logout,
   verifyEmail,
+  resendVerificationEmail,
   forgotPassword,
   resetPassword
 };
+

@@ -15,7 +15,9 @@ const validateRequest = (req, res, next) => {
   next();
 };
 
-// Validar registro
+// ======================================
+// VALIDAR REGISTRO
+// ======================================
 const validateRegister = [
   body("name")
     .trim()
@@ -28,17 +30,21 @@ const validateRegister = [
     .withMessage("Ingrese un correo válido")
     .normalizeEmail(),
 
-body("password")
-  .isString()
-  .withMessage("La contraseña debe ser un texto")
-  .bail()
-  .isLength({ min: 8, max: 72 })
-  .withMessage("La contraseña debe tener entre 8 y 72 caracteres"),
+  body("password")
+    .isString()
+    .withMessage("La contraseña debe ser un texto")
+    .bail()
+    .isLength({ min: 8, max: 72 })
+    .withMessage(
+      "La contraseña debe tener entre 8 y 72 caracteres"
+    ),
 
   validateRequest
 ];
 
-// Validar inicio de sesión
+// ======================================
+// VALIDAR INICIO DE SESIÓN
+// ======================================
 const validateLogin = [
   body("email")
     .trim()
@@ -53,7 +59,9 @@ const validateLogin = [
   validateRequest
 ];
 
-// Validar solicitud de recuperación
+// ======================================
+// VALIDAR SOLICITUD DE RECUPERACIÓN
+// ======================================
 const validateForgotPassword = [
   body("email")
     .trim()
@@ -64,8 +72,28 @@ const validateForgotPassword = [
   validateRequest
 ];
 
+// ======================================
+// VALIDAR REENVÍO DE VERIFICACIÓN
+// ======================================
+const validateResendVerification = [
+  body("email")
+    .isString()
+    .withMessage("El correo debe ser un texto")
+    .bail()
+    .trim()
+    .isEmail()
+    .withMessage("Ingrese un correo válido")
+    .normalizeEmail(),
+
+  validateRequest
+];
+
+// ======================================
+// EXPORTAR VALIDADORES
+// ======================================
 module.exports = {
   validateRegister,
   validateLogin,
-  validateForgotPassword
+  validateForgotPassword,
+  validateResendVerification
 };

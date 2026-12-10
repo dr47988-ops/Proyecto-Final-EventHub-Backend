@@ -7,6 +7,7 @@ const {
   refresh,
   logout,
   verifyEmail,
+  resendVerificationEmail,
   forgotPassword,
   resetPassword
 } = require("../controllers/authController");
@@ -19,11 +20,16 @@ const authorizeRoles = require("../middlewares/roleMiddleware");
 const {
   validateRegister,
   validateLogin,
-  validateForgotPassword
+  validateForgotPassword,
+  validateResendVerification
 } = require("../validators/authValidator");
 
 const passwordResetLimiter = require(
   "../middlewares/passwordResetLimiter"
+);
+
+const emailVerificationLimiter = require(
+  "../middlewares/emailVerificationLimiter"
 );
 
 const router = express.Router();
@@ -234,6 +240,47 @@ router.post("/logout", logout);
  */
 router.post("/verify-email", verifyEmail);
 
+// ======================================
+// REENVIAR CORREO DE VERIFICACIÓN
+// ======================================
+
+/**
+ * @swagger
+ * /api/auth/resend-verification:
+ *   post:
+ *     summary: Reenviar correo de verificación
+ *     description: Solicita un nuevo enlace de verificación.
+ *     tags:
+ *       - Autenticación
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - email
+ *             properties:
+ *               email:
+ *                 type: string
+ *                 format: email
+ *                 example: usuario@ejemplo.com
+ *     responses:
+ *       200:
+ *         description: Solicitud procesada
+ *       400:
+ *         description: Correo inválido
+ *       429:
+ *         description: Demasiadas solicitudes
+ *       500:
+ *         description: Error interno del servidor
+ */
+router.post(
+  "/resend-verification",
+  emailVerificationLimiter,
+  validateResendVerification,
+  resendVerificationEmail
+);
 // ======================================
 // RECUPERAR CONTRASEÑA
 // ======================================
